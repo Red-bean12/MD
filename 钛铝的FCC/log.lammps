@@ -1,0 +1,4125 @@
+LAMMPS (4 Feb 2025)
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(1-10)*${delta}
+variable        lat equal 3.8+(1-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 3.62
+Lattice spacing in x,y,z = 3.62 3.62 3.62
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (18.1 18.1 18.1)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (18.1 18.1 18.1)
+  create_atoms CPU = 0.001 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -1612.0872      0             -1612.0872      1149050.5    
+Loop time of 7.25e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 7.25e-06   |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           7000 ave        7078 max        6922 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 56000
+Ave neighs/atom = 112
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+3.62 -3.22417443678358
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(2-10)*${delta}
+variable        lat equal 3.8+(2-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 3.64
+Lattice spacing in x,y,z = 3.64 3.64 3.64
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (18.2 18.2 18.2)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (18.2 18.2 18.2)
+  create_atoms CPU = 0.006 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -1679.7077      0             -1679.7077      1044921.3    
+Loop time of 2.875e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.875e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           7000 ave        7535 max        6482 min
+Histogram: 2 1 0 0 1 1 0 0 2 1
+
+Total # of neighbors = 56000
+Ave neighs/atom = 112
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+3.64 -3.35941533009033
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(3-10)*${delta}
+variable        lat equal 3.8+(3-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 3.66
+Lattice spacing in x,y,z = 3.66 3.66 3.66
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (18.3 18.3 18.3)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (18.3 18.3 18.3)
+  create_atoms CPU = 0.000 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -1741.8111      0             -1741.8111      948048.5     
+Loop time of 3e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 3e-06      |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           7000 ave        7078 max        6922 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 56000
+Ave neighs/atom = 112
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+3.66 -3.48362229171517
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(4-10)*${delta}
+variable        lat equal 3.8+(4-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 3.68
+Lattice spacing in x,y,z = 3.68 3.68 3.68
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (18.4 18.4 18.4)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (18.4 18.4 18.4)
+  create_atoms CPU = 0.001 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -1798.7043      0             -1798.7043      857903.63    
+Loop time of 2.75e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.75e-06   |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           7000 ave        7078 max        6922 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 56000
+Ave neighs/atom = 112
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+3.68 -3.5974085802759
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(5-10)*${delta}
+variable        lat equal 3.8+(5-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 3.7
+Lattice spacing in x,y,z = 3.7 3.7 3.7
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (18.5 18.5 18.5)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (18.5 18.5 18.5)
+  create_atoms CPU = 0.001 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -1850.6757      0             -1850.6757      774023.9     
+Loop time of 3.375e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 3.375e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           7000 ave        7078 max        6922 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 56000
+Ave neighs/atom = 112
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+3.7 -3.70135146394145
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(6-10)*${delta}
+variable        lat equal 3.8+(6-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 3.72
+Lattice spacing in x,y,z = 3.72 3.72 3.72
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (18.6 18.6 18.6)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (18.6 18.6 18.6)
+  create_atoms CPU = 0.001 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -1898.0027      0             -1898.0027      696129.31    
+Loop time of 2.25e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.25e-06   |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           7000 ave        7078 max        6922 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 56000
+Ave neighs/atom = 112
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+3.72 -3.79600536022596
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(7-10)*${delta}
+variable        lat equal 3.8+(7-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 3.74
+Lattice spacing in x,y,z = 3.74 3.74 3.74
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (18.7 18.7 18.7)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (18.7 18.7 18.7)
+  create_atoms CPU = 0.000 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -1940.9533      0             -1940.9533      623867.99    
+Loop time of 2.875e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.875e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           6250 ave        6322 max        6178 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 50000
+Ave neighs/atom = 100
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+3.74 -3.88190655416913
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(8-10)*${delta}
+variable        lat equal 3.8+(8-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 3.76
+Lattice spacing in x,y,z = 3.76 3.76 3.76
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (18.8 18.8 18.8)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (18.8 18.8 18.8)
+  create_atoms CPU = 0.001 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -1979.7851      0             -1979.7851      556898.78    
+Loop time of 3.625e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 3.625e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           6250 ave        6322 max        6178 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 50000
+Ave neighs/atom = 100
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+3.76 -3.95957025399245
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(9-10)*${delta}
+variable        lat equal 3.8+(9-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 3.78
+Lattice spacing in x,y,z = 3.78 3.78 3.78
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (18.9 18.9 18.9)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (18.9 18.9 18.9)
+  create_atoms CPU = 0.001 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2014.7441      0             -2014.7441      494893.42    
+Loop time of 2.625e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.625e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           6250 ave        6322 max        6178 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 50000
+Ave neighs/atom = 100
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+3.78 -4.02948812948687
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(10-10)*${delta}
+variable        lat equal 3.8+(10-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 3.8
+Lattice spacing in x,y,z = 3.8 3.8 3.8
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (19 19 19)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (19 19 19)
+  create_atoms CPU = 0.000 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2046.0633      0             -2046.0633      437515.07    
+Loop time of 3.25e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 3.25e-06   |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           6250 ave        6322 max        6178 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 50000
+Ave neighs/atom = 100
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+3.8 -4.09212656978151
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(11-10)*${delta}
+variable        lat equal 3.8+(11-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 3.82
+Lattice spacing in x,y,z = 3.82 3.82 3.82
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (19.1 19.1 19.1)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (19.1 19.1 19.1)
+  create_atoms CPU = 0.003 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2073.9637      0             -2073.9637      384456.01    
+Loop time of 3.375e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 3.375e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           6250 ave        6322 max        6178 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 50000
+Ave neighs/atom = 100
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+3.82 -4.14792741505905
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(12-10)*${delta}
+variable        lat equal 3.8+(12-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 3.84
+Lattice spacing in x,y,z = 3.84 3.84 3.84
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (19.2 19.2 19.2)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (19.2 19.2 19.2)
+  create_atoms CPU = 0.001 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2098.6547      0             -2098.6547      335429.61    
+Loop time of 2.75e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.75e-06   |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           6250 ave        6322 max        6178 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 50000
+Ave neighs/atom = 100
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+3.84 -4.19730930662632
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(13-10)*${delta}
+variable        lat equal 3.8+(13-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 3.86
+Lattice spacing in x,y,z = 3.86 3.86 3.86
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (19.3 19.3 19.3)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (19.3 19.3 19.3)
+  create_atoms CPU = 0.000 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2120.3349      0             -2120.3349      290171.86    
+Loop time of 2.875e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.875e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           6250 ave        6322 max        6178 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 50000
+Ave neighs/atom = 100
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+3.86 -4.24066973977305
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(14-10)*${delta}
+variable        lat equal 3.8+(14-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 3.88
+Lattice spacing in x,y,z = 3.88 3.88 3.88
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (19.4 19.4 19.4)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (19.4 19.4 19.4)
+  create_atoms CPU = 0.000 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2139.1932      0             -2139.1932      248439.13    
+Loop time of 2.75e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.75e-06   |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           6250 ave        6322 max        6178 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 50000
+Ave neighs/atom = 100
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+3.88 -4.27838634310085
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(15-10)*${delta}
+variable        lat equal 3.8+(15-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 3.9
+Lattice spacing in x,y,z = 3.9 3.9 3.9
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (19.5 19.5 19.5)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (19.5 19.5 19.5)
+  create_atoms CPU = 0.004 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2155.4089      0             -2155.4089      209998.14    
+Loop time of 2.375e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.375e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           6250 ave        6322 max        6178 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 50000
+Ave neighs/atom = 100
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+3.9 -4.3108177322827
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(16-10)*${delta}
+variable        lat equal 3.8+(16-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 3.92
+Lattice spacing in x,y,z = 3.92 3.92 3.92
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (19.6 19.6 19.6)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (19.6 19.6 19.6)
+  create_atoms CPU = 0.000 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2169.1521      0             -2169.1521      174628.72    
+Loop time of 2.375e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.375e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           5500 ave        5566 max        5434 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 44000
+Ave neighs/atom = 88
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+3.92 -4.33830412602723
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(17-10)*${delta}
+variable        lat equal 3.8+(17-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 3.94
+Lattice spacing in x,y,z = 3.94 3.94 3.94
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (19.7 19.7 19.7)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (19.7 19.7 19.7)
+  create_atoms CPU = 0.001 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2180.584       0             -2180.584       142123.07    
+Loop time of 2.5e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.5e-06    |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           5500 ave        5566 max        5434 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 44000
+Ave neighs/atom = 88
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+3.94 -4.36116797843456
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(18-10)*${delta}
+variable        lat equal 3.8+(18-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 3.96
+Lattice spacing in x,y,z = 3.96 3.96 3.96
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (19.8 19.8 19.8)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (19.8 19.8 19.8)
+  create_atoms CPU = 0.000 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2189.857       0             -2189.857       112278.58    
+Loop time of 3.375e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 3.375e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           5500 ave        5566 max        5434 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 44000
+Ave neighs/atom = 88
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+3.96 -4.37971391915339
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(19-10)*${delta}
+variable        lat equal 3.8+(19-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 3.98
+Lattice spacing in x,y,z = 3.98 3.98 3.98
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (19.9 19.9 19.9)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (19.9 19.9 19.9)
+  create_atoms CPU = 0.000 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2197.1146      0             -2197.1146      84903.976    
+Loop time of 2.625e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.625e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           5500 ave        5566 max        5434 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 44000
+Ave neighs/atom = 88
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+3.98 -4.39422919360304
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(20-10)*${delta}
+variable        lat equal 3.8+(20-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 4
+Lattice spacing in x,y,z = 4 4 4
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (20 20 20)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (20 20 20)
+  create_atoms CPU = 0.002 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2202.4924      0             -2202.4924      59830.304    
+Loop time of 2.5e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.5e-06    |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           5500 ave        5566 max        5434 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 44000
+Ave neighs/atom = 88
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+4 -4.40498474176962
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(21-10)*${delta}
+variable        lat equal 3.8+(21-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 4.02
+Lattice spacing in x,y,z = 4.02 4.02 4.02
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (20.1 20.1 20.1)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (20.1 20.1 20.1)
+  create_atoms CPU = 0.000 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2206.1183      0             -2206.1183      36893.818    
+Loop time of 5.125e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 5.125e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           5500 ave        5566 max        5434 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 44000
+Ave neighs/atom = 88
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+4.02 -4.41223650562151
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(22-10)*${delta}
+variable        lat equal 3.8+(22-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 4.04
+Lattice spacing in x,y,z = 4.04 4.04 4.04
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (20.2 20.2 20.2)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (20.2 20.2 20.2)
+  create_atoms CPU = 0.000 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2208.1136      0             -2208.1136      15956.352    
+Loop time of 2.375e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.375e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           5500 ave        5566 max        5434 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 44000
+Ave neighs/atom = 88
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+4.04 -4.4162272312797
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(23-10)*${delta}
+variable        lat equal 3.8+(23-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 4.06
+Lattice spacing in x,y,z = 4.06 4.06 4.06
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (20.3 20.3 20.3)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (20.3 20.3 20.3)
+  create_atoms CPU = 0.000 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2208.594       0             -2208.594      -3108.5421    
+Loop time of 3e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 3e-06      |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           5500 ave        5566 max        5434 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 44000
+Ave neighs/atom = 88
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+4.06 -4.41718804280369
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(24-10)*${delta}
+variable        lat equal 3.8+(24-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 4.08
+Lattice spacing in x,y,z = 4.08 4.08 4.08
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (20.4 20.4 20.4)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (20.4 20.4 20.4)
+  create_atoms CPU = 0.004 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2207.6697      0             -2207.6697     -20423.838    
+Loop time of 2.5375e-05 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.538e-05  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           5500 ave        5566 max        5434 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 44000
+Ave neighs/atom = 88
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+4.08 -4.41533936436974
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(25-10)*${delta}
+variable        lat equal 3.8+(25-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 4.1
+Lattice spacing in x,y,z = 4.1 4.1 4.1
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (20.5 20.5 20.5)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (20.5 20.5 20.5)
+  create_atoms CPU = 0.000 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2205.4445      0             -2205.4445     -36121.784    
+Loop time of 3.375e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 3.375e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           5500 ave        5566 max        5434 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 44000
+Ave neighs/atom = 88
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+4.1 -4.41088906167049
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(26-10)*${delta}
+variable        lat equal 3.8+(26-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 4.12
+Lattice spacing in x,y,z = 4.12 4.12 4.12
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (20.6 20.6 20.6)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (20.6 20.6 20.6)
+  create_atoms CPU = 0.000 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2202.0171      0             -2202.0171     -50295.749    
+Loop time of 9.25e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 9.25e-06   |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           4375 ave        4428 max        4322 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 35000
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+4.12 -4.40403425012547
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(27-10)*${delta}
+variable        lat equal 3.8+(27-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 4.14
+Lattice spacing in x,y,z = 4.14 4.14 4.14
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (20.7 20.7 20.7)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (20.7 20.7 20.7)
+  create_atoms CPU = 0.002 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2197.483       0             -2197.483      -63017.642    
+Loop time of 2.875e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.875e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           4375 ave        4428 max        4322 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 35000
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+4.14 -4.39496605958773
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(28-10)*${delta}
+variable        lat equal 3.8+(28-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 4.16
+Lattice spacing in x,y,z = 4.16 4.16 4.16
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (20.8 20.8 20.8)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (20.8 20.8 20.8)
+  create_atoms CPU = 0.000 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2191.9356      0             -2191.9356     -74355.174    
+Loop time of 2.625e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.625e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           4375 ave        4428 max        4322 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 35000
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+4.16 -4.3838711617766
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(29-10)*${delta}
+variable        lat equal 3.8+(29-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 4.18
+Lattice spacing in x,y,z = 4.18 4.18 4.18
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (20.9 20.9 20.9)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (20.9 20.9 20.9)
+  create_atoms CPU = 0.000 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2185.466       0             -2185.466      -84370.622    
+Loop time of 2.625e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.625e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           4375 ave        4749 max        4013 min
+Histogram: 2 1 0 0 1 1 0 0 2 1
+
+Total # of neighbors = 35000
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+4.18 -4.37093205016333
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(30-10)*${delta}
+variable        lat equal 3.8+(30-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 4.2
+Lattice spacing in x,y,z = 4.2 4.2 4.2
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (21 21 21)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (21 21 21)
+  create_atoms CPU = 0.000 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2178.1631      0             -2178.1631     -93138.224    
+Loop time of 2.625e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.625e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           4375 ave        4428 max        4322 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 35000
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+4.2 -4.35632618565121
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(31-10)*${delta}
+variable        lat equal 3.8+(31-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 4.22
+Lattice spacing in x,y,z = 4.22 4.22 4.22
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (21.1 21.1 21.1)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (21.1 21.1 21.1)
+  create_atoms CPU = 0.008 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2170.112       0             -2170.112      -100739.4     
+Loop time of 3.625e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 3.625e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           4375 ave        4428 max        4322 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 35000
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+4.22 -4.34022394850357
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(32-10)*${delta}
+variable        lat equal 3.8+(32-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 4.24
+Lattice spacing in x,y,z = 4.24 4.24 4.24
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (21.2 21.2 21.2)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (21.2 21.2 21.2)
+  create_atoms CPU = 0.003 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2161.3929      0             -2161.3929     -107275.98    
+Loop time of 2.875e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.875e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           4375 ave        4428 max        4322 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 35000
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+4.24 -4.32278579820528
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(33-10)*${delta}
+variable        lat equal 3.8+(33-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 4.26
+Lattice spacing in x,y,z = 4.26 4.26 4.26
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (21.3 21.3 21.3)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (21.3 21.3 21.3)
+  create_atoms CPU = 0.000 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2152.0792      0             -2152.0792     -112875.06    
+Loop time of 4.75e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 4.75e-06   |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           4375 ave        4428 max        4322 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 35000
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+4.26 -4.30415844513681
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(34-10)*${delta}
+variable        lat equal 3.8+(34-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 4.28
+Lattice spacing in x,y,z = 4.28 4.28 4.28
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (21.4 21.4 21.4)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (21.4 21.4 21.4)
+  create_atoms CPU = 0.003 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2142.2342      0             -2142.2342     -117698.79    
+Loop time of 2.75e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.75e-06   |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           4375 ave        4428 max        4322 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 35000
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+4.28 -4.28446835649548
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(35-10)*${delta}
+variable        lat equal 3.8+(35-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 4.3
+Lattice spacing in x,y,z = 4.3 4.3 4.3
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (21.5 21.5 21.5)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (21.5 21.5 21.5)
+  create_atoms CPU = 0.000 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2131.9082      0             -2131.9082     -121924.44    
+Loop time of 2.5e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.5e-06    |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           4375 ave        4428 max        4322 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 35000
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+4.3 -4.26381643507122
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(36-10)*${delta}
+variable        lat equal 3.8+(36-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 4.32
+Lattice spacing in x,y,z = 4.32 4.32 4.32
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (21.6 21.6 21.6)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (21.6 21.6 21.6)
+  create_atoms CPU = 0.000 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2121.1381      0             -2121.1381     -125724.51    
+Loop time of 2.875e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.875e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           4375 ave        4428 max        4322 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 35000
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+4.32 -4.24227623848448
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(37-10)*${delta}
+variable        lat equal 3.8+(37-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 4.34
+Lattice spacing in x,y,z = 4.34 4.34 4.34
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (21.7 21.7 21.7)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (21.7 21.7 21.7)
+  create_atoms CPU = 0.000 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2109.9466      0             -2109.9466     -129273.17    
+Loop time of 2.5e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.5e-06    |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           4375 ave        4428 max        4322 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+
+Total # of neighbors = 35000
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+4.34 -4.21989311216401
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(38-10)*${delta}
+variable        lat equal 3.8+(38-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 4.36
+Lattice spacing in x,y,z = 4.36 4.36 4.36
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (21.8 21.8 21.8)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (21.8 21.8 21.8)
+  create_atoms CPU = 0.000 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 5 5 5
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.37 | 3.37 | 3.37 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2098.3425      0             -2098.3425     -132721.17    
+Loop time of 2.25e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.25e-06   |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:         1309.5 ave        1310 max        1309 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:           4375 ave        4749 max        4013 min
+Histogram: 2 1 0 0 1 1 0 0 2 1
+
+Total # of neighbors = 35000
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+4.36 -4.19668509261564
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(39-10)*${delta}
+variable        lat equal 3.8+(39-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 4.38
+Lattice spacing in x,y,z = 4.38 4.38 4.38
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (21.9 21.9 21.9)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (21.9 21.9 21.9)
+  create_atoms CPU = 0.001 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 6 6 6
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.34 | 3.34 | 3.34 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2086.3229      0             -2086.3229     -136196.62    
+Loop time of 2.875e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.875e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:          801.5 ave         802 max         801 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:         4187.5 ave        4416 max        3996 min
+Histogram: 2 1 1 0 0 1 0 1 1 1
+
+Total # of neighbors = 33500
+Ave neighs/atom = 67
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+4.38 -4.17264578269412
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+units           metal
+dimension       3
+boundary        p p p
+atom_style      atomic
+
+# ---------- Loop variables ----------
+variable        i loop 40                 # 循环次数
+variable        initial_lat equal 3.80     # FCC 初始晶格常数 (Å)
+variable        delta equal 0.02           # 步长
+variable        lat equal ${initial_lat}+(${i}-10)*${delta}
+variable        lat equal 3.8+(${i}-10)*${delta}
+variable        lat equal 3.8+(40-10)*${delta}
+variable        lat equal 3.8+(40-10)*0.02
+
+# ---------- Create Atoms ----------
+lattice         fcc ${lat}
+lattice         fcc 4.4
+Lattice spacing in x,y,z = 4.4 4.4 4.4
+region          box block 0 5 0 5 0 5 units lattice
+create_box      2 box
+Created orthogonal box = (0 0 0) to (22 22 22)
+  2 by 2 by 2 MPI processor grid
+create_atoms    1 box
+Created 500 atoms
+  using lattice units in orthogonal box = (0 0 0) to (22 22 22)
+  create_atoms CPU = 0.000 seconds
+
+# ---------- Alloy composition (Ti-Al) ----------
+# Ti:Al = 50:50，可根据需要修改
+set             type 1 type/ratio 2 0.5 12345
+Setting atom values ...
+  250 settings made for type/ratio
+
+# ---------- Mass ----------
+mass            1 47.867    # Ti
+mass            2 26.982    # Al
+
+# ---------- Interatomic Potential ----------
+pair_style      eam/alloy
+pair_coeff      * * TiAl.eam.alloy Ti Al
+
+neighbor        2.0 bin
+neigh_modify    delay 10 check yes
+
+# ---------- Energy evaluation ----------
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update: every = 1 steps, delay = 10 steps, check = yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 8.724884
+  ghost atom cutoff = 8.724884
+  binsize = 4.362442, bins = 6 6 6
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.34 | 3.34 | 3.34 Mbytes
+   Step          Temp          E_pair         E_mol          TotEng         Press     
+         0   0             -2073.8748      0             -2073.8748     -139785.38    
+Loop time of 2.625e-06 on 8 procs for 0 steps with 500 atoms
+
+0.0% CPU use with 8 MPI tasks x 1 OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 2.625e-06  |            |       |100.00
+
+Nlocal:           62.5 ave          63 max          62 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Nghost:          801.5 ave         802 max         801 min
+Histogram: 4 0 0 0 0 0 0 0 0 4
+Neighs:         4187.5 ave        4416 max        3996 min
+Histogram: 2 1 1 0 0 1 0 1 1 1
+
+Total # of neighbors = 33500
+Ave neighs/atom = 67
+Neighbor list builds = 0
+Dangerous builds = 0
+
+variable        nat equal count(all)
+variable        ecoh equal pe/${nat}
+variable        ecoh equal pe/500
+
+# ---------- Output (纯数字，强烈推荐) ----------
+print           "${lat} ${ecoh}" append ecoh_vs_a_fcc.txt
+4.4 -4.14774956713949
+
+# ---------- Loop ----------
+clear
+OMP_NUM_THREADS environment is not set. Defaulting to 1 thread. (src/comm.cpp:99)
+  using 1 OpenMP thread(s) per MPI task
+Loaded 0 plugins from D:\LAMMPS 64-bit 4Feb2025-MSMPI\plugins
+next            i
+jump            SELF.lmp
+Total wall time: 0:00:02
